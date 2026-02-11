@@ -1,5 +1,9 @@
 # CDC Diabetes Health Indicators — FAIDM Individual Project
 
+**Module:** WM9QG-15 Fundamentals of AI and Data Mining (FAIDM)  
+**Dataset:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2015  
+**Methodology:** CRISP-DM
+
 ---
 
 ## Project Overview
@@ -15,19 +19,21 @@ This project performs a comprehensive data mining analysis on the CDC Diabetes H
 ## Project Structure
 
 ```
-cdc-diabetes-analysis/
-├── data/
-│   ├── raw/                    # Original CDC dataset
-│   └── processed/              # Cleaned, transformed, and exported datasets
-├── notebooks/
-│   ├── 01_eda_and_preparation.ipynb       # Data understanding, EDA, and feature engineering
-│   ├── 02_clustering_and_association.ipynb # Unsupervised learning and association rule mining
-│   ├── 03_binary_classification.ipynb     # Binary classification pipeline
-│   └── 04_multiclass_classification.ipynb # Multi-class classification and explainability
-├── models/                     # Saved model artifacts (joblib)
-├── outputs/
-│   └── figures/               # Exported visualizations
-└── requirements.txt           # Python dependencies
+├── .gitignore
+├── README.md
+├── requirements.txt               # Python dependencies
+└── cdc-diabetes-analysis/
+    ├── data/
+    │   ├── raw/                    # Original CDC dataset
+    │   └── processed/              # Cleaned, transformed, and exported datasets
+    ├── models/                     # Saved model artifacts (pickle)
+    ├── notebooks/
+    │   ├── 01_eda_and_preparation.ipynb       # Data understanding, EDA, and feature engineering
+    │   ├── 02_clustering_and_association.ipynb # Unsupervised learning and association rule mining
+    │   ├── 03_binary_classification.ipynb     # Binary classification pipeline
+    │   └── 04_multiclass_classification.ipynb # Multi-class classification and explainability
+    └── outputs/
+        └── figures/               # Exported visualizations
 ```
 
 ## Notebooks
@@ -68,7 +74,7 @@ cdc-diabetes-analysis/
 - Three-class prediction (Healthy, Prediabetes, Diabetes)
 - Ensemble methods: Bagging, Boosting (AdaBoost, Gradient Boosting), Stacking, Voting
 - XGBoost with multi-class objective
-- sklearn Pipeline with ColumnTransformer for clean preprocessing
+- Hyperparameter tuning with GridSearchCV
 - Cross-validation with StratifiedKFold
 - LIME local explanations
 - SHAP global and local interpretability analysis
@@ -77,20 +83,39 @@ cdc-diabetes-analysis/
 ## Key Techniques
 
 - **CRISP-DM** methodology throughout
-- **Composite Health Indicators:** Cardiovascular Risk Score, Lifestyle Balance Score, Healthcare Access Barrier Index
+- **Composite Health Indicators:** Cardiovascular Risk Score, Lifestyle Balance Score, Healthcare Access Barrier Index, Total Distress Ratio
 - **Dimensionality Reduction:** PCA with cumulative variance threshold
 - **Class Imbalance Handling:** SMOTE resampling
 - **Feature Selection:** Filter (correlation), Wrapper (RFE/RFECV), Embedded (tree importances)
 - **Model Explainability:** Permutation importance, LIME, SHAP
 
+## Key Findings
+
+| Aspect | Result |
+|---|---|
+| **Dataset** | 253,680 → 229,781 records after deduplication (9.42% duplicates removed) |
+| **Class Distribution** | Healthy 82.7%, Diabetes 15.3%, Prediabetes 2.0% |
+| **Best Clustering** | Agglomerative (silhouette 0.284); K-Means (k=2) reveals Healthy Active (6.8% diabetes) vs High-Risk Chronic (29.6% diabetes) |
+| **Strongest Association Rules** | Age_Group_Young_Adult → No_Diabetes (lift ≤ 2.01); zero rules predict Prediabetes |
+| **Best Binary Classifier** | Logistic Regression at threshold 0.40 — 83.9% Diabetes recall |
+| **Best Multi-class Classifier** | Voting Classifier (F1-weighted 0.808); AdaBoost achieves best Diabetes recall (64.4%) |
+| **Explainability** | SHAP and LIME converge on Age, GenHlth, Income, and BMI as top predictors |
+| **Structural Limitation** | Prediabetes (2.0% prevalence) is undetectable by all models — a data limitation, not a modelling failure |
+
 ## Requirements
 
+**Python 3.11+** is required.
+
 ```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # macOS / Linux
 pip install -r requirements.txt
 ```
 
 ## Usage
 
 1. Place `CDC Diabetes Dataset.csv` into `cdc-diabetes-analysis/data/raw/`
-2. Run notebooks in order (01 → 02 → 03 → 04)
-3. Each notebook exports processed data for subsequent stages
+2. Run notebooks sequentially (01 → 02 → 03 → 04); each exports processed data for subsequent stages
+3. Trained models and scalers are saved to `cdc-diabetes-analysis/models/`
+4. All figures are exported to `cdc-diabetes-analysis/outputs/figures/`
