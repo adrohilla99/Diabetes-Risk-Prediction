@@ -1,4 +1,4 @@
-# CDC Diabetes Health Indicators — FAIDM Individual Project
+# CDC Diabetes Health Indicators - FAIDM Individual Assignment
 
 **Module:** WM9QG-15 Fundamentals of AI and Data Mining (FAIDM)  
 **Dataset:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2015  
