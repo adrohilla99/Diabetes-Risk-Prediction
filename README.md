@@ -42,6 +42,7 @@ This project performs a comprehensive data mining analysis on the CDC Diabetes H
 - Statistical profiling (.describe(), .info(), normality testing)
 - Target variable distribution and class imbalance assessment
 - Correlation analysis (Pearson heatmap, feature-target correlations)
+- Variance Inflation Factor (VIF) analysis for multicollinearity quantification
 - Univariate and bivariate analysis of key risk factors
 - Data quality audit (missing values, duplicates, outliers)
 - Feature engineering (composite health indices, discretization)
@@ -78,6 +79,8 @@ This project performs a comprehensive data mining analysis on the CDC Diabetes H
 - Cross-validation with StratifiedKFold
 - LIME local explanations
 - SHAP global and local interpretability analysis
+- Ethical considerations, fairness analysis, and deployment safeguards
+- Binary vs multi-class cross-notebook comparison
 - Final model comparison leaderboard
 
 ## Key Techniques
@@ -88,6 +91,7 @@ This project performs a comprehensive data mining analysis on the CDC Diabetes H
 - **Class Imbalance Handling:** SMOTE resampling
 - **Feature Selection:** Filter (correlation), Wrapper (RFE/RFECV), Embedded (tree importances)
 - **Model Explainability:** Permutation importance, LIME, SHAP
+- **Ethical Analysis:** Self-report bias assessment, fairness auditing considerations, responsible deployment safeguards
 
 ## Key Findings
 
