@@ -14,7 +14,7 @@ build/
 
 # Data (large files - keep out of git)
 *.pkl
-*.csv
+cdc-diabetes-analysis/data/processed/*.csv
 
 # Environment
 .conda/
